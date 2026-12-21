@@ -281,7 +281,6 @@ void TApplication::initialize()
 #ifdef VERSION_GMSP01
 // PAL discs ship the 2D archives per language (cmn2d/game_6/guide _en, _ge,
 // _fr, _sp, _it). Copied from doldecomp/sms.
-#define MSF_LANGUAGE_FLAG 0xA0001
 void load2DResource2Aram()
 {
 	static u8 sLoadResourceLang = -1;
@@ -299,9 +298,9 @@ void load2DResource2Aram()
 	};
 
 	if (sLoadResourceLang
-	    != (u8)TFlagManager::getInstance()->getFlag(MSF_LANGUAGE_FLAG)) {
+	    != (u8)TFlagManager::getInstance()->getFlag(MSF_LANGUAGE)) {
 		sLoadResourceLang
-		    = (u8)TFlagManager::getInstance()->getFlag(MSF_LANGUAGE_FLAG);
+		    = (u8)TFlagManager::getInstance()->getFlag(MSF_LANGUAGE);
 		if (JKRFileLoader::getVolume("cmn2d") != nullptr)
 			sCmn2DArc->unmountFixed();
 

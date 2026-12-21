@@ -6,6 +6,10 @@
 #include <JSystem/JSupport/JSUMemoryInputStream.hpp>
 #include <JSystem/JSupport/JSUMemoryOutputStream.hpp>
 
+#ifdef VERSION_GMSP01
+// The PAL language option ((MSFT_OPTION_INT << 16) | 1): 0 en, 1 ge, 2 fr, 3 sp, 4 it.
+#define MSF_LANGUAGE 0xA0001
+#endif
 enum {
 	FLAG_SAVED_OPTION_BOOL_END
 	= VERSION_SELECT(GMSJ01(0x70002), GMSP01(0x70003), GMSE01(0x70003)),

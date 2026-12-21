@@ -213,8 +213,24 @@ void TMovieDirector::setup(JDrama::TDisplay* param_1, TMarioGamePad* param_2)
 // four words at the bottom.
 int TMovieDirector::rsetup()
 {
+#ifdef VERSION_GMSP01
+	static const char* subtitleNames[] = {
+		"/data/subtitle_en.arc", "/data/subtitle_ge.arc",
+		"/data/subtitle_fr.arc", "/data/subtitle_sp.arc",
+		"/data/subtitle_it.arc",
+	};
+	static const char* endsaveNames[] = {
+		"/data/endsave_en.arc", "/data/endsave_ge.arc", "/data/endsave_fr.arc",
+		"/data/endsave_sp.arc", "/data/endsave_it.arc",
+	};
+
+	void* subtitleArcBlob = SMSLoadArchive(
+	    subtitleNames[TFlagManager::getInstance()->getFlag(MSF_LANGUAGE)],
+	    nullptr, 0, nullptr);
+#else
 	void* subtitleArcBlob
 	    = SMSLoadArchive("/data/subtitle.arc", nullptr, 0, nullptr);
+#endif
 	JKRMemArchive* subtitleArc = new JKRMemArchive;
 	subtitleArc->mountFixed(subtitleArcBlob, MBF_0);
 
@@ -223,13 +239,22 @@ int TMovieDirector::rsetup()
 	case 17:
 	case 18:
 	case 19: {
+#ifdef VERSION_GMSP01
+		void* arcBlob = SMSLoadArchive(
+		    endsaveNames[TFlagManager::getInstance()->getFlag(MSF_LANGUAGE)],
+		    nullptr, 0, nullptr);
+#else
 		void* arcBlob
 		    = SMSLoadArchive("/data/endsave.arc", nullptr, 0, nullptr);
+#endif
 		JKRMemArchive* arc = new JKRMemArchive;
 		arc->mountFixed(arcBlob, MBF_0);
 		break;
 	}
 	}
+#ifdef VERSION_GMSP01
+	load2DResource2Aram();
+#endif
 
 	JDrama::TViewObjPtrListT<JDrama::TViewObj>* rootViewObjs
 	    = new JDrama::TViewObjPtrListT<JDrama::TViewObj>("root View Objs");
