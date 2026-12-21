@@ -1,6 +1,10 @@
 #ifndef GC2D_OPTION_HPP
 #define GC2D_OPTION_HPP
 
+
+#ifdef VERSION_GMSP01
+#include <pal/Option.hpp>
+#else
 #include <dolphin/types.h>
 #include <JSystem/J2D/J2DPane.hpp>
 #include <JSystem/J3D/J3DGraphAnimator/J3DAnimation.hpp>
@@ -335,5 +339,6 @@ public:
 	/* 0x20 */ int mInitialSoundValue;
 	/* 0x24 */ int mInitialSubtitleValue;
 };
+#endif
 
 #endif

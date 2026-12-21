@@ -82,6 +82,7 @@ public:
 
 	f32 getRotate() const { return mRotation; }
 	void rotate(f32 angle) { mRotation = angle; }
+	void place(const JUTRect& bounds) { mBounds = bounds; }
 	const JUTRect& getGlbBounds() const { return mGlobalBounds; }
 
 	MtxPtr getGlbMtx() { return mGlobalMtx; }

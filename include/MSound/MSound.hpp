@@ -72,6 +72,9 @@ f32 getDistFromMario(const Vec&);
 // (TOptionControl::checkInput, 0x801838E8).
 class MSound : public JAIBasic, public JAIGlobalParameter {
 public:
+	// fabricated (doldecomp/sms)
+	void setOutputMode(u32 mode) { JAIGlobalParameter::setParamSoundOutputMode(mode); }
+
 	MSound(JKRHeap*, JKRHeap*, u32, u8*, u8*, u32);
 	~MSound() { }
 

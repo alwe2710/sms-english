@@ -257,6 +257,17 @@ template <class T> inline T MsWrap(T t, T l, T r)
 	return t;
 }
 
+// fabricated, inspired by Petari's MR::repeat (copied from doldecomp/sms for the PAL overlays)
+template <class T> inline T MsRepeat(T value, T period)
+{
+	return JGeometry::TUtil<T>::mod(period + value, period);
+}
+
+template <class T> inline T MsRepeat(T value, T minimum, T maximum)
+{
+	return minimum + MsRepeat(value - minimum, maximum - minimum);
+}
+
 // Ruled out: no declaration form here makes the ROM's out-of-line
 // `MsClamp<f>` calls appear. The map's three local 0x20 copies (AnimalBase,
 // CameraChange, cameragc) are per *call site*, not per TU: cameragc has a

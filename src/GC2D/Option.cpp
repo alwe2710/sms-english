@@ -1,3 +1,6 @@
+#ifdef VERSION_GMSP01
+#include <pal/Option.inc>
+#else
 #include <GC2D/Option.hpp>
 #include <macros.h>
 #include <JSystem/JKernel/JKRFileLoader.hpp>
@@ -1164,3 +1167,4 @@ void TOptionControl::resetChangedSetting()
 	mInitialSoundValue    = getSoundOption()->getValue();
 	mInitialSubtitleValue = getSubtitleOption()->getValue();
 }
+#endif

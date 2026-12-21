@@ -1,12 +1,3 @@
-// Language ids of the PAL language option (upstream: System/FlagManagerFlags.hpp).
-enum MSLanguage {
-	MSLANG_ENGLISH = 0,
-	MSLANG_GERMAN  = 1,
-	MSLANG_FRENCH  = 2,
-	MSLANG_SPANISH = 3,
-	MSLANG_ITALIAN = 4,
-};
-
 
 #include <JSystem/JDrama/JDRViewObj.hpp>
 #include <JSystem/JUtility/JUTPoint.hpp>
