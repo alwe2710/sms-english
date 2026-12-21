@@ -1,4 +1,5 @@
 #include <GC2D/Talk2D2.hpp>
+#include <version.h>
 #include <stdio.h>
 #include <GC2D/BoundPane.hpp>
 #include <GC2D/GCConsole2.hpp>
@@ -199,7 +200,7 @@ void TTalk2D2::load(JSUMemoryInputStream& stream)
 	mMapMessage = new TMessageLoader();
 	mMapMessage->loadMessageData("/scene/map/message.bmg");
 	mSysMessage = new TMessageLoader();
-	mSysMessage->loadMessageData("/common/2d/sys_message.bmg");
+	mSysMessage->loadMessageData(COMMON_2D_DIR "/sys_message.bmg");
 
 	mSelectPane    = mScreen->search('me_4');
 	mSelectTextBox = (J2DTextBox*)mScreen->search('slct');

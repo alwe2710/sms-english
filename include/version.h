@@ -23,6 +23,13 @@
 #define GMSE01(value)
 #endif
 
+// The 2D resource archive's mount point: PAL discs ship per-language "cmn2d" archives.
+#ifdef VERSION_GMSP01
+#define COMMON_2D_DIR "/cmn2d"
+#else
+#define COMMON_2D_DIR "/common/2d"
+#endif
+
 #define VERSION_SELECT_JOIN(a, b, c, d, e, f, g, h, ...) a b c d e f g h
 
 #define VERSION_SELECT(...) (VERSION_SELECT_JOIN(__VA_ARGS__, , , , , , , ))

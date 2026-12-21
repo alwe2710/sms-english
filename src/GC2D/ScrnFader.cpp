@@ -1,4 +1,5 @@
 #include <GC2D/ScrnFader.hpp>
+#include <version.h>
 #include <GC2D/hx_wiper.h>
 #include <JSystem/JKernel/JKRFileLoader.hpp>
 #include <dolphin/gx.h>
@@ -456,7 +457,7 @@ void TSMSFader::setFadeStatus(TSMSFader::EFadeStatus param_1)
 void TSMSFader::getGameOverBtiResource()
 {
 	Hx_RemoveResource();
-	Hx_ProvideResource(JKRGetResource("/common/2d/wipe_gameover.bti"), 0);
+	Hx_ProvideResource(JKRGetResource(COMMON_2D_DIR "/wipe_gameover.bti"), 0);
 }
 
 void TSMSFader::getMmarkBtiResource()

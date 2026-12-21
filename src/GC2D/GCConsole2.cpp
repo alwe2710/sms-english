@@ -1,4 +1,5 @@
 #include <GC2D/GCConsole2.hpp>
+#include <version.h>
 #include <GC2D/BoundPane.hpp>
 #include <GC2D/BlendPane.hpp>
 #include <GC2D/ConsoleStr.hpp>
@@ -852,7 +853,7 @@ void TGCConsole2::load(JSUMemoryInputStream& stream)
 	unk3B4->setFont(gpSystemFont);
 
 	unk3B4->show();
-	unk3D0 = new TMessageLoader("/common/2d/balloon.bmg");
+	unk3D0 = new TMessageLoader(COMMON_2D_DIR "/balloon.bmg");
 
 	unk3FC = new TExPane(unkB0, '\0b_0');
 	unk400 = new TBoundPane(unkB0, 'b_ba');
@@ -901,7 +902,7 @@ void TGCConsole2::load(JSUMemoryInputStream& stream)
 	unk528 = (J2DTextBox*)unkB0->search('tet2');
 	unk52C = (J2DTextBox*)unkB0->search('tet1');
 
-	unk530 = new TMessageLoader("/common/2d/infomess.bmg");
+	unk530 = new TMessageLoader(COMMON_2D_DIR "/infomess.bmg");
 	unk55C = 0;
 	SMSMakeTextBuffer(unk528, 0x401);
 	SMSMakeTextBuffer(unk52C, 0x401);

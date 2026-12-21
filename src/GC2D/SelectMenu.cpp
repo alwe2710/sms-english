@@ -1,5 +1,6 @@
 
 #include <dolphin/gx.h>
+#include <version.h>
 #include <dolphin/gx/GXGeometry.h>
 #include <dolphin/gx/GXLighting.h>
 #include <dolphin/gx/GXTev.h>
@@ -459,7 +460,7 @@ sharedShineSetup:
 		// scenario text, so nothing in SelectMenu.cpp ever copies the stage
 		// name into mStageName (a strncpy/setFont pair guessed here cost
 		// initData 91.5 -> 89.8).
-		mStageBmg = JKRGetResource("/common/2d/stagename.bmg");
+		mStageBmg = JKRGetResource(COMMON_2D_DIR "/stagename.bmg");
 
 		mShineUnlockStates[0] = 2;
 		mShineUnlockStates[1] = 2;
@@ -586,7 +587,7 @@ sharedShineSetup:
 		    mScenarioTex[mSelectedShine]->getTexInfo(), 0);
 
 		char buf[254];
-		snprintf(buf, sizeof(buf), "/common/2d/scenarioname.bmg");
+		snprintf(buf, sizeof(buf), COMMON_2D_DIR "/scenarioname.bmg");
 		mScenarioBmg2 = JKRGetResource(buf);
 
 		mScenarioText1->setFont((JUTFont*)gpSystemFont);

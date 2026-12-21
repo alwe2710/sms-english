@@ -1,4 +1,5 @@
 #include <GC2D/Guide.hpp>
+#include <version.h>
 #include <stdio.h>
 #include <string.h>
 #include <GC2D/BoundPane.hpp>
@@ -124,7 +125,7 @@ void TGuide::load(JSUMemoryInputStream& stream)
 	mMarioMarker = mScreen->search('01mi');
 	mMapRect     = mScreen->search('01_9')->getBounds();
 
-	mStageNameBmg = JKRGetResource("/common/2d/stagename.bmg");
+	mStageNameBmg = JKRGetResource(COMMON_2D_DIR "/stagename.bmg");
 
 	mSunPane = (J2DPicture*)mScreen->search('10');
 	mSunPane->insert(

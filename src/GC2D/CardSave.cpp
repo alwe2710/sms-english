@@ -1,4 +1,5 @@
 #include <GC2D/CardSave.hpp>
+#include <version.h>
 #include <stdio.h>
 #include <dolphin/gx/GXCull.h>
 #include <JSystem/JKernel/JKRFileLoader.hpp>
@@ -335,7 +336,7 @@ void TCardSave::initData(TMarioGamePad* param_1)
 	unk26C = unk254[0][0]->getBounds().x1;
 
 	unk14->search(0x6d61736b)->hide();
-	unk2E4 = JKRGetResource("/common/2d/savemessage.bmg");
+	unk2E4 = JKRGetResource(COMMON_2D_DIR "/savemessage.bmg");
 	if (!unk18)
 		unk2D8 = JDrama::TNameRefGen::search<TPauseMenu2>("ポーズメニュー");
 
