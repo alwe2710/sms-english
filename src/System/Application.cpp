@@ -68,6 +68,10 @@ static void* arcBufMario;
 static void* arcBufCmn;
 static void* bufStageArcBin;
 static void* spGameHeapBlock;
+#ifdef VERSION_GMSP01
+static JKRMemArchive* sCmn2DArc;
+static void* sCmn2DArcBuf;
+#endif
 
 TARAMBlock gArBkConsole;
 TARAMBlock gArBkGuide;
@@ -274,6 +278,44 @@ void TApplication::initialize()
 	OSResumeThread(&gSetupThread);
 }
 
+#ifdef VERSION_GMSP01
+// PAL discs ship the 2D archives per language (cmn2d/game_6/guide _en, _ge,
+// _fr, _sp, _it). Copied from doldecomp/sms.
+#define MSF_LANGUAGE_FLAG 0xA0001
+void load2DResource2Aram()
+{
+	static u8 sLoadResourceLang = -1;
+	static const char* cmn2dNames[] = {
+		"/data/cmn2d_en.arc", "/data/cmn2d_ge.arc", "/data/cmn2d_fr.arc",
+		"/data/cmn2d_sp.arc", "/data/cmn2d_it.arc",
+	};
+	static const char* game_6Names[] = {
+		"/data/game_6_en.arc", "/data/game_6_ge.arc", "/data/game_6_fr.arc",
+		"/data/game_6_sp.arc", "/data/game_6_it.arc",
+	};
+	static const char* guideNames[] = {
+		"/data/guide_en.arc", "/data/guide_ge.arc", "/data/guide_fr.arc",
+		"/data/guide_sp.arc", "/data/guide_it.arc",
+	};
+
+	if (sLoadResourceLang
+	    != (u8)TFlagManager::getInstance()->getFlag(MSF_LANGUAGE_FLAG)) {
+		sLoadResourceLang
+		    = (u8)TFlagManager::getInstance()->getFlag(MSF_LANGUAGE_FLAG);
+		if (JKRFileLoader::getVolume("cmn2d") != nullptr)
+			sCmn2DArc->unmountFixed();
+
+		SMSLoadArchive(cmn2dNames[sLoadResourceLang], sCmn2DArcBuf, 0xA000,
+		               nullptr);
+		sCmn2DArc->mountFixed(sCmn2DArcBuf, MBF_0);
+		JKRAram::getAramHeap()->freeAll();
+
+		SMSLoadArchiveARAM(&gArBkConsole, game_6Names[sLoadResourceLang]);
+		SMSLoadArchiveARAM(&gArBkGuide, guideNames[sLoadResourceLang]);
+	}
+}
+#endif
+
 // Heap accessor; inside JKRDvdToMainRam it is the depth-2 level that puts
 // one word of setupThreadFuncLogo's frame below the ARAM path buffers.
 static inline JKRHeap* ApplicationHeap(const TApplication* p)
@@ -301,9 +343,13 @@ void* TApplication::setupThreadFuncLogo()
 	                      JKRDvdRipper::ALLOC_DIRECTION_FORWARD, 0, nullptr);
 	bufStageArcBin = arc;
 
+#ifdef VERSION_GMSP01
+	load2DResource2Aram();
+#else
 	SMSLoadArchiveARAM(&gArBkConsole, "/data/game_6.arc");
 
 	SMSLoadArchiveARAM(&gArBkGuide, "/data/guide.arc");
+#endif
 
 	return nullptr;
 }
@@ -347,6 +393,11 @@ void TApplication::initialize_bootAfter()
 	gpCardManager = new TCardManager(sectorWorkArea, cardWorkArea, 0, 14,
 	                                 workerThreadStack, 0x1000);
 	gpCardManager->readOptionBlock();
+
+#ifdef VERSION_GMSP01
+	sCmn2DArcBuf = new (0x20) u8[0xA000];
+	sCmn2DArc    = new JKRMemArchive;
+#endif
 
 	mHeap->becomeCurrentHeap();
 

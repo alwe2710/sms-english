@@ -484,7 +484,7 @@ f32 MSound::getDistFromCamera(Vec* pos)
 	return JALCalc::getDist(pos, mAudioCameras->mPosition);
 }
 
-#if defined(VERSION_GMSE01)
+#if !defined(VERSION_GMSJ01)
 f32 MSound::getDistPowFromCamera(const Vec& pos)
 {
 	const Vec* camera = mAudioCameras->mPosition;
