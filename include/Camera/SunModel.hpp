@@ -12,8 +12,13 @@ class TMapStaticObj;
 // its own copy of both strings, while the map lists one global (the linker
 // keeps lensflare's definition and drops the rest). A PC build must give
 // these internal or weak linkage; the GameCube build keeps retail's form.
-extern const char* cSunVolumeName    = "/scene/sun";
-extern const char* cSunsetVolumeName = "/scene/sunset";
+#ifdef VERSION_GMSP01
+#define SUN_VOLUME_NAME_LINKAGE __declspec(weak)
+#else
+#define SUN_VOLUME_NAME_LINKAGE
+#endif
+SUN_VOLUME_NAME_LINKAGE extern const char* cSunVolumeName    = "/scene/sun";
+SUN_VOLUME_NAME_LINKAGE extern const char* cSunsetVolumeName = "/scene/sunset";
 
 class TSunModel : public JDrama::TActor {
 public:
