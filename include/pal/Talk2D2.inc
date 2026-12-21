@@ -67,7 +67,7 @@ TTalk2D2::TTalk2D2(const char* param_1)
     , unk220(0x1A)
     , unk222(0)
     , unk248(STATE_UNK0)
-    , unk24C(nullptr)
+    , mGamePad(nullptr)
     , unk250(1)
     , unk251(0)
     , unk252(0)
@@ -821,7 +821,7 @@ bool TTalk2D2::openNormalWindow()
 {
 	bool result = false;
 
-	if (unk2DE > 2 && unk24C->checkMeaning(TMarioGamePad::MEANING_SELECT_A)) {
+	if (unk2DE > 2 && mGamePad->checkMeaning(TMarioGamePad::MEANING_SELECT_A)) {
 		unk26C = 1;
 #if defined(VERSION_GMSJ01) || defined(VERSION_GMSP01_NX)
 		if (TFlagManager::getInstance()->getFlag(MSF_LANGUAGE)
@@ -934,8 +934,8 @@ void TTalk2D2::checkBoardControler()
 {
 	if (unk26A != 0) {
 		if (unk26D != 0
-		    || unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A)
-		    || unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_B)) {
+		    || mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A)
+		    || mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_B)) {
 			SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_SELECT_COMMON, 0,
 			                                   nullptr, 0);
 
@@ -959,7 +959,7 @@ void TTalk2D2::checkBoardControler()
 			}
 			unk248 = STATE_UNK6;
 		}
-	} else if (unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A
+	} else if (mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A
 	                                     | TMarioGamePad::MEANING_SELECT_B)) {
 		SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_SELECT_COMMON, 0, nullptr,
 		                                   0);
@@ -1070,13 +1070,13 @@ void TTalk2D2::checkControler()
 	if (unk6C[unk274]->isVisible()) {
 		if (unk26A != 0) {
 			if (unk26D != 0
-			    || unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A)
-			    || unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_B)) {
+			    || mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A)
+			    || mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_B)) {
 				SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_SELECT_COMMON, 0,
 				                                   nullptr, 0);
 				closeTalkWindow();
 			}
-		} else if (unk24C->checkFrameMeaning(
+		} else if (mGamePad->checkFrameMeaning(
 		               TMarioGamePad::MEANING_SELECT_A
 		               | TMarioGamePad::MEANING_SELECT_B)) {
 			SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_SELECT_COMMON, 0,
@@ -1084,7 +1084,7 @@ void TTalk2D2::checkControler()
 			unk248 = STATE_UNK7;
 		}
 	} else if (unk204->isVisible()) {
-		if (unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_UP)
+		if (mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_UP)
 		    && unk214 == 1) {
 			SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_E3_MENU_CURSOR, 0,
 			                                   nullptr, 0);
@@ -1092,7 +1092,7 @@ void TTalk2D2::checkControler()
 			unk20C[1]->setAlpha(0xFE);
 			unk20C[1]->hide();
 			unk20C[0]->show();
-		} else if (unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_DOWN)
+		} else if (mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_DOWN)
 		           && unk214 == 0) {
 			SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_E3_MENU_CURSOR, 0,
 			                                   nullptr, 0);
@@ -1101,7 +1101,7 @@ void TTalk2D2::checkControler()
 			unk20C[0]->hide();
 			unk20C[1]->show();
 		} else if (unk26A != 0) {
-			if (unk24C->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A
+			if (mGamePad->checkFrameMeaning(TMarioGamePad::MEANING_SELECT_A
 			                              | TMarioGamePad::MEANING_SELECT_B)) {
 				if (unk270 & 1)
 					gpCamera->makeMtxForPrevTalk();
@@ -1109,7 +1109,7 @@ void TTalk2D2::checkControler()
 				                                   nullptr, 0);
 				unk248 = STATE_UNK6;
 			}
-		} else if (unk24C->checkFrameMeaning(
+		} else if (mGamePad->checkFrameMeaning(
 		               TMarioGamePad::MEANING_SELECT_A
 		               | TMarioGamePad::MEANING_SELECT_B)) {
 			SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_SELECT_COMMON, 0,

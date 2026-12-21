@@ -48,6 +48,8 @@ public:
 	static u32 cColorTable[6];
 
 	int getTalkMode() const { return unk248; }
+	enum ETalkMode { TALK_MODE_IDLE = 0, TALK_MODE_READY = 1, TALK_MODE_WAIT_CAMERA = 2, TALK_MODE_WAIT_OPEN = 3,
+		TALK_MODE_OPENING = 4, TALK_MODE_OPEN = 5, TALK_MODE_CLOSING = 6, TALK_MODE_ERASING = 7, TALK_MODE_BOARD_APPEAR = 8 };
 	s8 getSelectedValue() const { return unk214; }
 
 	enum {
@@ -100,7 +102,7 @@ public:
 	/* 0x240 */ char unk240[0x244 - 0x240];
 	/* 0x244 */ JUTTexture* unk244;
 	/* 0x248 */ u32 unk248; // talk mode
-	/* 0x24C */ TMarioGamePad* unk24C;
+	/* 0x24C */ TMarioGamePad* mGamePad;
 	/* 0x250 */ u8 unk250;
 	/* 0x251 */ u8 unk251;
 	/* 0x252 */ u8 unk252;

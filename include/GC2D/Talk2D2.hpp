@@ -179,11 +179,7 @@ public:
 };
 #endif
 
-// TTalk2D2's gamepad pointer: PAL's class (include/pal) names it unk24C.
-#ifdef VERSION_GMSP01
-#define TALK2D2_GAMEPAD unk24C
-#else
+// TTalk2D2's gamepad pointer (PAL's overlay renames it to the fork's name, too).
 #define TALK2D2_GAMEPAD mGamePad
-#endif
 
 #endif
