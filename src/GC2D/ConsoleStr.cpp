@@ -104,11 +104,11 @@ void TConsoleStr::load(JSUMemoryInputStream& stream)
 	u32 uVar1        = SMS_getShineStage(SMSGetMarDirector()->getCurrentMap());
 	TFlagManager* fm = TFlagManager::getInstance();
 	u32 uVar9        = fm->getFlag(0x40003);
-	void* pvVar10    = JKRGetResource(COMMON_2D_DIR "/stagename.bmg");
+	void* pvVar10    = JKRGetResource("/common/2d/stagename.bmg");
 	unk29C[0]->setString(SMSGetMessageData(pvVar10, uVar1));
 
 	if (SMSGetMarDirector()->getCurrentMap() != 15) {
-		void* pvVar10 = JKRGetResource(COMMON_2D_DIR "/scenarioname.bmg");
+		void* pvVar10 = JKRGetResource("/common/2d/scenarioname.bmg");
 
 		s16 uVar2 = ConsoleStrGetShineID(uVar1, uVar9);
 
