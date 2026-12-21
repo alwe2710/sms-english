@@ -158,7 +158,7 @@ void TPauseMenu2::load(JSUMemoryInputStream& pStream)
 	mStageName->setString(SMSGetMessageData(stageBmg, shineStage));
 #else
 	mStageName->setString(SMSGetMessageData(
-	    JKRFileLoader::getGlbResource(COMMON_2D_DIR "/stagename.bmg"), shineStage));
+	    JKRFileLoader::getGlbResource("/common/2d/stagename.bmg"), shineStage));
 #endif
 
 	if (PauseCurrentMap(SMSGetMarDirector()) != 0xF) {
