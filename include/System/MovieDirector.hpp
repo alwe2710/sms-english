@@ -19,32 +19,6 @@ class TDisplay;
 
 class TMarioGamePad;
 
-#ifdef VERSION_GMSP01
-class TEndingString : public JDrama::TViewObj {
-public:
-	TEndingString(const char*);
-
-	virtual void perform(u32, JDrama::TGraphics*);
-
-	void startFadeIn();
-
-	void startFadeOut() { mState = STATE_FADE_OUT; }
-
-public:
-	enum {
-		STATE_HIDDEN   = 0,
-		STATE_FADE_IN  = 1,
-		STATE_SHOWN    = 2,
-		STATE_FADE_OUT = 3,
-	};
-
-	/* 0x10 */ u8 mState;
-	/* 0x14 */ int mTimer;
-	/* 0x18 */ J2DSetScreen* mScreen;
-	/* 0x1C */ J2DPane* mRootPane;
-};
-#endif
-
 class TMovieDirector : public JDrama::TDirector {
 public:
 	TMovieDirector();

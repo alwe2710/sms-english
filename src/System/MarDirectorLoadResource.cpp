@@ -9,6 +9,11 @@
 #include <System/Particles.hpp>
 #include <Enemy/BossHanachan.hpp>
 
+#ifdef VERSION_GMSP01
+#include <dolphin/vi.h>
+#include <dolphin/dvd.h>
+#endif
+
 // rogue includes needed for matching sinit & bss
 #include <MSound/MSSetSound.hpp>
 #include <MSound/MSoundBGM.hpp>
