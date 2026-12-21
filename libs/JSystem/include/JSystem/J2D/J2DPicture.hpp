@@ -103,6 +103,9 @@ public:
 
 	// fabricated
 	void setWhite(JUtility::TColor white) { mWhite = white; }
+	JUtility::TColor getBlack() const { return mBlack; }
+	void setBlack(JUtility::TColor black) { mBlack = black; }
+	bool append(JUTTexture* texture, f32 param_2) { return insert(texture, mTextureNum, param_2); }
 
 public:
 	/* 0xEC */ JUTTexture* mTextures[4];

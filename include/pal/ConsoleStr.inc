@@ -9,6 +9,7 @@
 #include <GC2D/ShineTable.hpp>
 #include <System/FlagManager.hpp>
 #include <JSystem/J2D/J2DPicture.hpp>
+#include <JSystem/JUtility/JUTTexture.hpp>
 #include <JSystem/J2D/J2DTextBox.hpp>
 #include <JSystem/J2D/J2DScreen.hpp>
 #include <JSystem/J2D/J2DOrthoGraph.hpp>
@@ -171,7 +172,7 @@ void TConsoleStr::load(JSUMemoryInputStream& stream)
 #endif
 
 	u32 uVar1     = SMS_getShineStage(SMSGetMarDirector()->getCurrentMap());
-	u32 uVar9     = TFlagManager::getInstance()->getFlag(0x40003);
+	u32 uVar9     = TFlagManager::getInstance()->getFlag(MSF_EPISODE);
 	void* pvVar10 = JKRGetResource(COMMON2D "/stagename.bmg");
 	mMapStoryTitles[0]->setString(SMSGetMessageData(pvVar10, uVar1));
 

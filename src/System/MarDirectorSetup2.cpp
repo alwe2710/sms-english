@@ -109,7 +109,7 @@ void TMarDirector::setup2()
 	unkB0->mGamePad  = unk18[0];
 	unk70 = Setup2Search<TCardLoad>("データロード");
 
-	unk70->unk38 = unk18[0];
+	unk70->CARDLOAD_GAMEPAD = unk18[0];
 	unk78->mGamePad = unk18[0];
 
 	unk18[0]->mFlags = 0;

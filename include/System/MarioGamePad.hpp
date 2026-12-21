@@ -80,37 +80,66 @@ public:
 
 	enum PadMeanings {
 		MEANING_0x1      = 0x1,
+		MEANING_START = 0x1,  // upstream name (PAL overlays)
 		MEANING_0x2      = 0x2,
+		MEANING_MENU_UP = 0x2,  // upstream name (PAL overlays)
 		MEANING_0x4      = 0x4,
+		MEANING_MENU_DOWN = 0x4,  // upstream name (PAL overlays)
 		MEANING_0x8      = 0x8,
+		MEANING_MENU_LEFT = 0x8,  // upstream name (PAL overlays)
 		MEANING_0x10     = 0x10,
+		MEANING_MENU_RIGHT = 0x10,  // upstream name (PAL overlays)
 		MEANING_0x20     = 0x20,
+		MEANING_MENU_A = 0x20,  // upstream name (PAL overlays)
 		MEANING_0x40     = 0x40,
+		MEANING_MENU_B = 0x40,  // upstream name (PAL overlays)
 		MEANING_0x80     = 0x80,
+		MEANING_A = 0x80,  // upstream name (PAL overlays)
 		MEANING_0x100    = 0x100,
+		MEANING_B = 0x100,  // upstream name (PAL overlays)
 		MEANING_0x200    = 0x200, // Unused?
+		MEANING_UNK200 = 0x200,  // upstream name (PAL overlays)
 		MEANING_0x400    = 0x400,
+		MEANING_R = 0x400,  // upstream name (PAL overlays)
 		MEANING_0x800    = 0x800,
+		MEANING_TALK_B = 0x800,  // upstream name (PAL overlays)
 		MEANING_0x1000   = 0x1000,
+		MEANING_Z = 0x1000,  // upstream name (PAL overlays)
 		MEANING_0x2000   = 0x2000,
+		MEANING_L = 0x2000,  // upstream name (PAL overlays)
 		MEANING_0x4000   = 0x4000,
+		MEANING_Y = 0x4000,  // upstream name (PAL overlays)
 		MEANING_0x8000   = 0x8000,
+		MEANING_CAM_L = 0x8000,  // upstream name (PAL overlays)
 		MEANING_0x10000  = 0x10000,
+		MEANING_CAM_AB = 0x10000,  // upstream name (PAL overlays)
 		MEANING_0x20000  = 0x20000,
+		MEANING_SELECT_A = 0x20000,  // upstream name (PAL overlays)
 		MEANING_0x40000  = 0x40000,
+		MEANING_SELECT_B = 0x40000,  // upstream name (PAL overlays)
 		MEANING_0x80000  = 0x80000,
+		MEANING_SELECT_UP = 0x80000,  // upstream name (PAL overlays)
 		MEANING_0x100000 = 0x100000,
+		MEANING_SELECT_DOWN = 0x100000,  // upstream name (PAL overlays)
 		MEANING_0x200000 = 0x200000,
+		MEANING_X = 0x200000,  // upstream name (PAL overlays)
 	};
 	enum PadFlags {
 		PAD_FLAG_0x1  = 0x1,
+		PAD_FLAG_MENU_INPUT = 0x1,  // upstream name (PAL overlays)
 		PAD_FLAG_0x2  = 0x2,
+		PAD_FLAG_GAME_INPUT = 0x2,  // upstream name (PAL overlays)
 		PAD_FLAG_0x4  = 0x4,
+		PAD_FLAG_TALK_NPC = 0x4,  // upstream name (PAL overlays)
 		PAD_FLAG_0x8  = 0x8,
+		PAD_FLAG_TALK_SELECT = 0x8,  // upstream name (PAL overlays)
 		PAD_FLAG_0x10 = 0x10,
+		PAD_FLAG_NO_INPUT = 0x10,  // upstream name (PAL overlays)
 		PAD_FLAG_0x20 = 0x20,
+		PAD_FLAG_NO_B = 0x20,  // upstream name (PAL overlays)
 		PAD_FLAG_0x40 = 0x40,
 		PAD_FLAG_0x80 = 0x80,
+		PAD_FLAG_GUIDE_INPUT = 0x80,  // upstream name (PAL overlays)
 	};
 
 	// Fabricated
@@ -180,7 +209,7 @@ public:
 
 	// Fabricated enumerator: the map only gives the type's name, through the
 	// mangled parameter of keepRumble/rumble (Q213TMarioGamePad5TType).
-	enum TType { TYPE_UNK0 = 0 };
+	enum TType { TYPE_UNK0 = 0, TTYPE_0 = 0 };
 
 	void keepRumble(TType type);
 	void rumble(TType type, u32 param_2);

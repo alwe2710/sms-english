@@ -1,3 +1,6 @@
+#ifdef VERSION_GMSP01
+#include <pal/CardLoad.inc>
+#else
 #include <GC2D/CardLoad.hpp>
 #include <stdio.h>
 #include <JSystem/JKernel/JKRFileLoader.hpp>
@@ -2830,3 +2833,4 @@ void TCardLoad::changeScene()
 			SMSGetMSound()->startSoundSystemSE(MSD_SE_SY_2D_OUT, 0, nullptr, 0);
 	}
 }
+#endif

@@ -1,4 +1,3 @@
-
 #include <JSystem/JDrama/JDRViewObj.hpp>
 #include <JSystem/JUtility/JUTPoint.hpp>
 

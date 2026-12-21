@@ -71,6 +71,7 @@ public:
 		return fader;
 	}
 	void setMovie(u32 v) { mMovie = v; }
+	void setSaveFile(s8 file) { mSaveFile = file; }
 
 public:
 	enum {

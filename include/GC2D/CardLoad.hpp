@@ -1,6 +1,10 @@
 #ifndef GC2D_CARD_LOAD_HPP
 #define GC2D_CARD_LOAD_HPP
 
+
+#ifdef VERSION_GMSP01
+#include <pal/CardLoad.hpp>
+#else
 #include <JSystem/JDrama/JDRViewObj.hpp>
 #include <System/CardManager.hpp>
 #include <GC2D/Progress.hpp>
@@ -185,5 +189,13 @@ public:
 	/* 0x750 */ J2DPicture* unk750;
 	/* 0x754 */ TOptionControl* unk754;
 };
+#endif
+
+// TCardLoad's gamepad pointer: PAL's class (include/pal) names it.
+#ifdef VERSION_GMSP01
+#define CARDLOAD_GAMEPAD mGamePad
+#else
+#define CARDLOAD_GAMEPAD unk38
+#endif
 
 #endif

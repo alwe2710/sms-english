@@ -7,19 +7,8 @@
 #include <JSystem/JSupport/JSUMemoryOutputStream.hpp>
 
 #ifdef VERSION_GMSP01
-// The PAL language option ((MSFT_OPTION_INT << 16) | 1): 0 en, 1 ge, 2 fr, 3 sp, 4 it.
-#define MSF_LANGUAGE   0xA0001
-#define MSF_SOUND_MODE 0xA0000
-#define MSF_RUMBLE     0x90000
-#define MSF_SUBTITLES  0x90001
-
-enum MSLanguage {
-	MSLANG_ENGLISH = 0,
-	MSLANG_GERMAN  = 1,
-	MSLANG_FRENCH  = 2,
-	MSLANG_SPANISH = 3,
-	MSLANG_ITALIAN = 4,
-};
+// PAL: upstream's flag ids (MSF_*) and language ids (MSLANG_*)
+#include <pal/FlagManagerFlags.hpp>
 #endif
 enum {
 	FLAG_SAVED_OPTION_BOOL_END
