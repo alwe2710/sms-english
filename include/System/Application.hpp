@@ -71,6 +71,7 @@ public:
 		return fader;
 	}
 	void setMovie(u32 v) { mMovie = v; }
+	s8 getSaveFile() const { return mSaveFile; }
 	void setSaveFile(s8 file) { mSaveFile = file; }
 
 public:

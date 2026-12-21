@@ -1,6 +1,10 @@
 #ifndef GC2D_TALK_2D_2_HPP
 #define GC2D_TALK_2D_2_HPP
 
+
+#ifdef VERSION_GMSP01
+#include <pal/Talk2D2.hpp>
+#else
 #include <JSystem/JDrama/JDRViewObj.hpp>
 #include <GC2D/MessageLoader.hpp>
 #include <JSystem/JUtility/JUTColor.hpp>
@@ -173,5 +177,13 @@ public:
 	/* 0x33C */ f32 mLineDelay;
 	/* 0x340 */ s16 mAlphaStep;
 };
+#endif
+
+// TTalk2D2's gamepad pointer: PAL's class (include/pal) names it unk24C.
+#ifdef VERSION_GMSP01
+#define TALK2D2_GAMEPAD unk24C
+#else
+#define TALK2D2_GAMEPAD mGamePad
+#endif
 
 #endif

@@ -58,6 +58,12 @@ public:
 
 	// The gradient pair, alongside JUTFont::setGradColor. Retail builds the
 	// two TColor temporaries on the stack exactly as by-value parameters do.
+	void setFontColor(JUtility::TColor char_color, JUtility::TColor grad_color)
+	{
+		mCharColor = char_color;
+		mGradColor = grad_color;
+	}
+
 	void setGradColor(JUtility::TColor char_color, JUtility::TColor grad_color)
 	{
 		mCharColor = char_color;

@@ -106,7 +106,7 @@ void TMarDirector::setup2()
 	unkAC            = Setup2Search<TPauseMenu2>("ポーズメニュー");
 	unkAC->mGamePad  = unk18[0];
 	unkB0            = Setup2Search<TTalk2D2>("会話表示");
-	unkB0->mGamePad  = unk18[0];
+	unkB0->TALK2D2_GAMEPAD  = unk18[0];
 	unk70 = Setup2Search<TCardLoad>("データロード");
 
 	unk70->CARDLOAD_GAMEPAD = unk18[0];

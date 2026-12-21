@@ -1,3 +1,6 @@
+#ifdef VERSION_GMSP01
+#include <pal/Talk2D2.inc>
+#else
 #include <GC2D/Talk2D2.hpp>
 #include <version.h>
 #include <stdio.h>
@@ -1717,3 +1720,4 @@ void TTalk2D2::openWindow(s8 line, f32 scroll)
 	GXPosition2f32(bounds.x1, bounds.y2);
 	GXTexCoord2u8(0, 1);
 }
+#endif

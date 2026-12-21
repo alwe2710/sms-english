@@ -175,6 +175,10 @@ public:
 	void offTransitionFlag(int flag) { unk50 &= ~flag; }
 	TGCConsole2* getConsole() { return mConsole; }
 
+	// upstream names (PAL overlays)
+	enum { GAME_MODE_NORMAL = 0, GAME_MODE_TALK_START = 1, GAME_MODE_TALK = 2, GAME_MODE_INNER_DEMO = 3, GAME_MODE_TALKING_DEMO = 4 };
+	u8 getGameMode() const { return unk124; }
+
 	bool isTalkModeNow() const { return unk124 == 1 || unk124 == 2; }
 
 	bool isDemoModeNow() const { return unk124 == 3 || unk124 == 4; }

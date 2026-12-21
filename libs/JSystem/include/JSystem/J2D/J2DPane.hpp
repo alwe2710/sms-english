@@ -73,6 +73,7 @@ public:
 	JSUTree<J2DPane>* getFirstChild() { return mPaneTree.getFirstChild(); }
 	JSUTree<J2DPane>* getEndChild() { return mPaneTree.getEndChild(); }
 	JSUTree<J2DPane>* getPaneTree() { return &mPaneTree; }
+	bool appendChild(J2DPane* child) { return mPaneTree.appendChild(&child->mPaneTree); }
 	u8 getAlpha() const { return mAlpha; }
 	void setAlpha(u8 alpha) { mAlpha = alpha; }
 

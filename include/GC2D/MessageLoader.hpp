@@ -22,6 +22,9 @@ public:
 	/* 0x6 */ s16 unk6;
 	/* 0x8 */ u8 mVoiceIndex;
 	/* 0x9 */ u8 unk9[3];
+
+	// upstream's char unk8[4] (PAL overlays)
+	u8 byteAt8(int i) const { return ((const u8*)&mVoiceIndex)[i]; }
 };
 
 class TMessageLoader {
