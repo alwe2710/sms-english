@@ -850,7 +850,12 @@ void TGuide::changeBotStatus(int stage)
 // 0x84-byte dead region below it (a missing inline level around the pos math?).
 void TGuide::placeMario()
 {
+#ifdef VERSION_GMSP01
+	u8 palMap = gpMarDirector->getCurrentMap();
+	if ((u8)SMS_getShineStage(palMap) != 1 || palMap == 0x14) {
+#else
 	if ((u8)SMS_getShineStage(gpMarDirector->getCurrentMap()) != 1) {
+#endif
 		mMarioMarker->mVisible = false;
 		return;
 	}
@@ -972,7 +977,14 @@ void TGuide::perform(u32 cue, JDrama::TGraphics* graphics)
 		if (setup_wait == 0) {
 			SMSSwitch2DArchive("game_6", gArBkGuide);
 			unkC4         = 0;
+#ifdef VERSION_GMSP01
+			u8 palMap = gpMarDirector->getCurrentMap();
+			s16 stage = SMS_getShineStage(palMap);
+			if (palMap == 0x14)
+				stage = 0;
+#else
 			s16 stage     = SMS_getShineStage(gpMarDirector->getCurrentMap());
+#endif
 			mCurrentStage = stage;
 			resetObjects();
 			changeBotStatus(stage);
@@ -1008,9 +1020,16 @@ void TGuide::perform(u32 cue, JDrama::TGraphics* graphics)
 			mState = STATE_FADE_IN;
 		}
 		{
+#ifdef VERSION_GMSP01
+			u32 palMap = gpMarDirector->getCurrentMap();
+			if (palMap == 0x14)
+				palMap = 0;
+			JUTRect bounds = mStagePanes[SMS_getShineStage(palMap)]->getBounds();
+#else
 			JUTRect bounds
 			    = mStagePanes[SMS_getShineStage(gpMarDirector->getCurrentMap())]
 			          ->getBounds();
+#endif
 			mCursors[0]->getPane()->move(bounds.x1 + 6, bounds.y1 - 1);
 			mCursors[1]->getPane()->move(bounds.x1 + 6, bounds.y1 - 1);
 		}
