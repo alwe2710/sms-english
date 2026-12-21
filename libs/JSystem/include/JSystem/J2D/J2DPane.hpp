@@ -80,6 +80,10 @@ public:
 
 	f32 getRotOffsetY() const { return mRotateOffsetY; }
 
+	f32 getRotate() const { return mRotation; }
+	void rotate(f32 angle) { mRotation = angle; }
+	const JUTRect& getGlbBounds() const { return mGlobalBounds; }
+
 	MtxPtr getGlbMtx() { return mGlobalMtx; }
 
 	void setMtx(Mtx m) { MTXCopy(m, mPositionMtx); }

@@ -1,3 +1,6 @@
+#ifdef VERSION_GMSP01
+#include <pal/ConsoleStr.inc>
+#else
 #include <GC2D/ConsoleStr.hpp>
 #include <GC2D/BoundPane.hpp>
 #include <GC2D/ExPane.hpp>
@@ -785,3 +788,4 @@ void TConsoleStr::startOpenWipe()
 	mWipePanes[1]->setPaneOffset(0x1E, local_3c.getWidth(), 0, 0, 0);
 	mWipePanes[1]->setPaneAlpha(30, 100, 255);
 }
+#endif

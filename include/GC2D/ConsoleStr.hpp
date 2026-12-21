@@ -1,6 +1,9 @@
 #ifndef GC2D_CONSOLE_STR_HPP
 #define GC2D_CONSOLE_STR_HPP
 
+#ifdef VERSION_GMSP01
+#include <pal/ConsoleStr.hpp>
+#else
 #include <JSystem/JDrama/JDRViewObj.hpp>
 #include <JSystem/JUtility/JUTPoint.hpp>
 
@@ -63,5 +66,15 @@ public:
 	/* 0x2B4 */ int unk2B4;
 	/* 0x2B8 */ int unk2B8;
 };
+#endif
+
+// The display and scenario-demo state words: PAL's class (include/pal) names them.
+#ifdef VERSION_GMSP01
+#define CONSOLESTR_DISPLAY_STATE       mDisplayState
+#define CONSOLESTR_SCENARIO_DEMO_STATE mScenarioDemoState
+#else
+#define CONSOLESTR_DISPLAY_STATE       unk2B4
+#define CONSOLESTR_SCENARIO_DEMO_STATE unk2B8
+#endif
 
 #endif

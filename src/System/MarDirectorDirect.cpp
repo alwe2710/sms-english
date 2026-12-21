@@ -339,7 +339,7 @@ int TMarDirector::changeState()
 
 	case STATE_UNK1:
 		if (checkDemoFlag(DEMO_FLAG_CAMERA_DEMO_WIPE_STARTED)) {
-			if (getConsole()->unk94->unk2B8 == 4) {
+			if (getConsole()->unk94->CONSOLESTR_SCENARIO_DEMO_STATE == 4) {
 				nextState = STATE_UNK3;
 				offDemoFlag(DEMO_FLAG_CAMERA_DEMO_WIPE_STARTED);
 			}
@@ -365,9 +365,9 @@ int TMarDirector::changeState()
 
 	case STATE_UNK3:
 		if (SMSGetApplication()->mCurrArea.getStage() == 1) {
-			if (getConsole()->unk94->unk2B8 == 6)
+			if (getConsole()->unk94->CONSOLESTR_SCENARIO_DEMO_STATE == 6)
 				nextState = STATE_UNK2;
-		} else if (getConsole()->unk94->unk2B8 == 6
+		} else if (getConsole()->unk94->CONSOLESTR_SCENARIO_DEMO_STATE == 6
 		           && !gpMarioOriginal->checkStatusType(
 		               MARIO_STATUS_FLAG_UNK1000)) {
 			nextState = STATE_UNK4;
